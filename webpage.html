@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Creative Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+:root{
+  --bg:#080811;
+  --card:#131321;
+  --purple:#a855f7;
+  --cyan:#22d3ee;
+  --white:#fff;
+  --muted:#aaa9bd;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  width:400px;
+  height:400px;
+  background:#8b5cf6;
+  filter:blur(180px);
+  opacity:.16;
+  top:10%;
+  left:-150px;
+  z-index:-1;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 8%;
+  position:sticky;
+  top:0;
+  background:#080811dd;
+  backdrop-filter:blur(15px);
+  z-index:100;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:700;
+}
+
+.logo span{color:var(--purple)}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:25px;
+  font-size:14px;
+  transition:.3s;
+}
+
+nav a:hover{color:var(--cyan)}
+
+section{
+  padding:100px 10%;
+}
+
+.hero{
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.tag{
+  color:var(--cyan);
+  letter-spacing:3px;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:clamp(45px,7vw,85px);
+  line-height:1.08;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,#a855f7,#22d3ee);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.8;
+  max-width:500px;
+  margin:25px 0;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 25px;
+  border-radius:8px;
+  background:linear-gradient(90deg,#9333ea,#06b6d4);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 30px #9333ea55;
+}
+
+.profile{
+  width:min(340px,80vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:3px solid var(--purple);
+  background:linear-gradient(135deg,#9333ea,#111827,#06b6d4);
+  display:grid;
+  place-items:center;
+  font-size:100px;
+  box-shadow:0 0 70px #9333ea55;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-20px)}
+}
+
+.heading{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.heading span{color:var(--purple)}
+
+.subtitle{
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:40px;
+}
+
+.about-content{
+  background:var(--card);
+  padding:35px;
+  border:1px solid #ffffff12;
+  border-radius:20px;
+  color:var(--muted);
+  line-height:2;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  padding:28px;
+  border-radius:16px;
+  border:1px solid #ffffff12;
+  transition:.35s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--purple);
+  box-shadow:0 15px 40px #9333ea20;
+}
+
+.card h3{
+  margin-bottom:12px;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.skill-icon{
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.project-image{
+  height:160px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:50px;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,#312e81,#9333ea,#164e63);
+}
+
+.contact-box{
+  background:var(--card);
+  padding:35px;
+  border-radius:20px;
+  max-width:650px;
+  border:1px solid #ffffff15;
+}
+
+input,textarea{
+  width:100%;
+  padding:15px;
+  margin:10px 0;
+  background:#080811;
+  color:white;
+  border:1px solid #33334a;
+  border-radius:8px;
+  font-family:inherit;
+  outline:none;
+}
+
+input:focus,textarea:focus{
+  border-color:var(--purple);
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border-top:1px solid #ffffff15;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:.8s;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:750px){
+  nav{padding:20px 5%}
+  nav a{margin-left:10px;font-size:11px}
+  .hero{
+    flex-direction:column-reverse;
+    text-align:center;
+    justify-content:center;
+    padding-top:60px;
+  }
+  .hero p{margin:20px auto}
+  section{padding:75px 7%}
+  .profile{width:220px;font-size:75px}
+  .heading{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">PORT<span>FOLIO.</span></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <div class="tag">WELCOME TO MY CREATIVE WORLD</div>
+    <h1>Hey, I'm <br><span>Your Name</span></h1>
+    <h2>Creative Developer ✨</h2>
+    <p>
+      I create beautiful, modern and interactive digital
+      experiences. Turning creative ideas into reality
+      through code and design.
+    </p>
+    <a href="#projects" class="btn">Explore My Work ↗</a>
+  </div>
+  <div class="profile">👨‍💻</div>
+</section>
+
+<section id="about" class="reveal">
+  <h2 class="heading">About <span>Me.</span></h2>
+  <p class="subtitle">A little introduction about myself.</p>
+  <div class="about-content">
+    Hello! I'm Your Name, a passionate creative developer
+    who loves designing and developing amazing websites.
+    I enjoy learning new technologies, solving problems
+    and creating unique digital experiences.
+    <br><br>
+    My goal is to combine creativity and technology
+    to build something extraordinary.
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2 class="heading">My <span>Skills.</span></h2>
+  <p class="subtitle">Technologies I use to bring ideas to life.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="skill-icon">🌐</div>
+      <h3>HTML5</h3>
+      <p>Web structure and semantic design.</p>
+    </div>
+    <div class="card">
+      <div class="skill-icon">🎨</div>
+      <h3>CSS3</h3>
+      <p>Creative layouts and animations.</p>
+    </div>
+    <div class="card">
+      <div class="skill-icon">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Interactive web experiences.</p>
+    </div>
+    <div class="card">
+      <div class="skill-icon">⚛️</div>
+      <h3>React</h3>
+      <p>Modern component-based interfaces.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2 class="heading">Featured <span>Projects.</span></h2>
+  <p class="subtitle">Some creative work I've built.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="project-image">🛒</div>
+      <h3>E-Commerce Website</h3>
+      <p>A modern online shopping experience.</p>
+    </div>
+    <div class="card">
+      <div class="project-image">💼</div>
+      <h3>Portfolio Website</h3>
+      <p>A personal website with modern design.</p>
+    </div>
+    <div class="card">
+      <div class="project-image">📱</div>
+      <h3>Mobile App UI</h3>
+      <p>A creative and responsive app interface.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2 class="heading">Let's <span>Connect.</span></h2>
+  <p class="subtitle">Have an idea? Let's create something amazing!</p>
+
+  <div class="contact-box">
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button class="btn" type="submit">Send Message ↗</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 Your Name. Crafted with ❤️ and Creativity.
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  alert("Thank you! Connect your email service to receive messages.");
+});
+</script>
+
+</body>
+</html>
